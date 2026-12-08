@@ -6,7 +6,7 @@
 
 **We build the whole open-source web stack — and the platforms that run it.**
 
-[Website](https://ryuzcorp.com) · [GitHub (`ryuzcorp`)](https://github.com/ryuzcorp) · [GitHub (`ilhajs`)](https://github.com/ilhajs) · [Discord](https://discord.gg/WnVTMCTz74)
+[Website](https://ryuzcorp.com) · [GitHub (`ryuzcorp`)](https://github.com/ryuzcorp) · [GitHub (`ilhajs`)](https://github.com/ilhajs) · [X](https://x.com/ryuzcorp) · [Discord](https://discord.gg/WnVTMCTz74)
 
 </div>
 

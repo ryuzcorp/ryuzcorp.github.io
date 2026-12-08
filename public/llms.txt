@@ -6,6 +6,7 @@ Website: https://ryuzcorp.com
 GitHub (infrastructure & platforms): https://github.com/ryuzcorp
 GitHub (UI & styling): https://github.com/ilhajs
 Discord: https://discord.gg/WnVTMCTz74
+X: https://x.com/ryuzcorp
 
 ## Platforms (ryuzcorp)
 
