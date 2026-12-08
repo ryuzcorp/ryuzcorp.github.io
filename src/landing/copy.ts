@@ -78,9 +78,7 @@ export const STACK_LAYERS: StackLayer[] = [
     role: "One opinionated, agent-first setup wired end to end.",
     contract: "Void · Ilha · Cello · Effect + StyleX + coatx · bun create vice & vice mcp",
     anchor: "#runtime-stack",
-    products: [
-      { name: "VICE Stack", icon: "/brands/vice.svg", href: "https://vice.ryuz.eu", external: true },
-    ],
+    products: [{ name: "VICE Stack", icon: "/brands/vice.svg", href: "/vice" }],
   },
   {
     index: "01",
@@ -199,8 +197,8 @@ export const RUNTIME_STACK_PRODUCTS: ProductItem[] = [
       "Interactive /new builder plus vice create-json and vice mcp",
     ],
     command: "bun create vice my-app --template app",
-    primaryLink: { label: "Read VICE docs", href: "https://vice.ryuz.eu", external: true },
-    secondaryLink: { label: "Open /new builder", href: "https://vice.ryuz.eu/new", external: true },
+    primaryLink: { label: "Read VICE docs", href: "/vice" },
+    secondaryLink: { label: "Open /vice/new", href: "/vice/new" },
     extraLink: {
       label: "GitHub",
       href: "https://github.com/ryuzcorp/vice",

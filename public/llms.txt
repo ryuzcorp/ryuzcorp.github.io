@@ -16,7 +16,7 @@ X: https://x.com/ryuzcorp
 ## Runtime & Full-Stack (ryuzcorp)
 
 - [Cello](https://cello.ryuzcorp.com): Self-hosted Cloudflare Durable Objects and Workers on Linux. Single-writer SQLite cells backed by S3, R2, GCS, or Azure Blob — ~7 ms p99 warm reads, ~25 ms p99 RPO=0 fleet writes, ~11 s tail failover, 311/311 workerd-diff tests. Apache-2.0. Repo: https://github.com/ryuzcorp/cello
-- [VICE Stack](https://vice.ryuz.eu): Void · Ilha · Cello · Effect + StyleX + coatx. Opinionated agent-first web stack with 2 templates (`app`, `website`), 8 composable examples, interactive builder (`https://vice.ryuz.eu/new`), `AGENTS.md`, JSON CLI, and `vice mcp`. MIT. Repo: https://github.com/ryuzcorp/vice
+- [VICE Stack](https://ryuzcorp.com/vice): Void · Ilha · Cello · Effect + StyleX + coatx. Opinionated agent-first web stack with 2 templates (`app`, `website`), 8 composable examples, interactive builder (`https://ryuzcorp.com/vice/new`), `AGENTS.md`, JSON CLI, and `vice mcp`. MIT. Repo: https://github.com/ryuzcorp/vice
 
 ## UI & Styling (ilhajs)
 

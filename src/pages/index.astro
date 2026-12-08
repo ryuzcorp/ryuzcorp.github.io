@@ -89,7 +89,9 @@ const structuredData = {
           name: p.name,
           description: p.description,
           applicationCategory: "DeveloperApplication",
-          url: p.primaryLink.href,
+          url: p.primaryLink.external
+            ? p.primaryLink.href
+            : `${siteUrl}${p.primaryLink.href}`,
           license:
             p.license === "Apache-2.0"
               ? "https://www.apache.org/licenses/LICENSE-2.0"
@@ -198,13 +200,8 @@ const structuredData = {
           <a href="#platforms" class={sx(s.navLink, s.navDesktopOnly)}>Platforms</a>
           <a href="#runtime-stack" class={sx(s.navLink, s.navDesktopOnly)}>Runtime</a>
           <a href="#ilhajs" class={sx(s.navLink, s.navDesktopOnly)}>ilhajs</a>
-          <a
-            href="https://vice.ryuz.eu"
-            target="_blank"
-            rel="noopener noreferrer"
-            class={sx(s.navLink)}
-          >
-            VICE Stack
+          <a href="/vice" class={sx(s.navLink)}>
+            VICE Docs
           </a>
         </nav>
 
@@ -349,12 +346,10 @@ const structuredData = {
                 Explore products
               </a>
               <a
-                href="https://vice.ryuz.eu"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/vice"
                 class={join(button({ variant: "outline", size: "lg" }), sx(s.cardSecondaryLink))}
               >
-                VICE Stack docs ↗
+                VICE Stack docs →
               </a>
               <a
                 href="https://outer.now"
@@ -533,13 +528,8 @@ const structuredData = {
                 storage; VICE gives humans and agents a single opinionated way to build for it.
               </p>
             </div>
-            <a
-              href="https://vice.ryuz.eu"
-              target="_blank"
-              rel="noopener noreferrer"
-              class={sx(s.orgPill)}
-            >
-              vice.ryuz.eu ↗
+            <a href="/vice" class={sx(s.orgPill)}>
+              ryuzcorp.com/vice →
             </a>
           </div>
 
@@ -767,21 +757,11 @@ const structuredData = {
           >
             Cello
           </a>
-          <a
-            href="https://vice.ryuz.eu"
-            target="_blank"
-            rel="noopener noreferrer"
-            class={sx(s.footerLink)}
-          >
+          <a href="/vice" class={sx(s.footerLink)}>
             VICE Stack Docs
           </a>
-          <a
-            href="https://vice.ryuz.eu/new"
-            target="_blank"
-            rel="noopener noreferrer"
-            class={sx(s.footerLink)}
-          >
-            VICE Builder
+          <a href="/vice/new" class={sx(s.footerLink)}>
+            VICE Builder (/vice/new)
           </a>
         </div>
 
