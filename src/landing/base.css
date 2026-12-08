@@ -1,0 +1,69 @@
+@layer coatx;
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "coatx/styles.css" layer(coatx);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Geist Variable",
+    "Geist",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+code,
+pre,
+kbd {
+  font-family:
+    "Geist Mono Variable",
+    "Geist Mono",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Light/dark visibility helpers for theme toggle icon */
+.ryuz-icon-moon {
+  display: block;
+}
+.ryuz-icon-sun {
+  display: none;
+}
+html[data-theme="dark"] .ryuz-icon-moon {
+  display: none;
+}
+html[data-theme="dark"] .ryuz-icon-sun {
+  display: block;
+}
+
+/* Active blueprint layer highlight */
+.ryuz-layer-row[data-active="true"] {
+  border-color: var(--ryuz-layer-active-border);
+  background: var(--ryuz-layer-active-bg);
+}
+
+.ryuz-layer-row[data-active="true"] .ryuz-layer-idx {
+  color: var(--ryuz-layer-active-accent);
+}

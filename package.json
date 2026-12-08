@@ -1,0 +1,26 @@
+{
+  "name": "ryuzcorp-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.8",
+    "@fontsource-variable/geist-mono": "^5.2.8",
+    "@stylexjs/stylex": "^0.19.2",
+    "astro": "^6.1.0",
+    "coatx": "^0.1.0-beta.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@babel/plugin-syntax-typescript": "^7.28.0",
+    "@stylexjs/babel-plugin": "^0.19.2",
+    "@types/node": "^22",
+    "typescript": "^5.8.0"
+  }
+}

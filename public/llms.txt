@@ -1,0 +1,24 @@
+# Ryuz Corp
+
+> We build the whole open-source web stack — and the platforms that run it.
+
+Website: https://ryuzcorp.com
+GitHub (infrastructure & platforms): https://github.com/ryuzcorp
+GitHub (UI & styling): https://github.com/ilhajs
+Discord: https://discord.gg/WnVTMCTz74
+
+## Platforms (ryuzcorp)
+
+- [Outer](https://outer.now): Managed AI-agent app hosting over MCP (`https://outer.now/mcp`). Agents build VICE apps with Ilha + Void and deploy live URLs with D1, KV, Durable Objects, R2, sign-in, and email. Apache-2.0. Repo: https://github.com/ryuzcorp/outer
+- [Noite](https://noite.now): Self-hostable single-image PaaS for Cello apps. `git push` deploys, automatic Caddy TLS, D1/R2/DO data browser, live logs & metrics, scale-to-zero, passkey accounts, one S3 bucket for everything. Apache-2.0. Repo: https://github.com/ryuzcorp/noite
+
+## Runtime & Full-Stack (ryuzcorp)
+
+- [Cello](https://cello.ryuzcorp.com): Self-hosted Cloudflare Durable Objects and Workers on Linux. Single-writer SQLite cells backed by S3, R2, GCS, or Azure Blob — ~7 ms p99 warm reads, ~25 ms p99 RPO=0 fleet writes, ~11 s tail failover, 311/311 workerd-diff tests. Apache-2.0. Repo: https://github.com/ryuzcorp/cello
+- [VICE Stack](https://vice.ryuz.eu): Void · Ilha · Cello · Effect + StyleX + coatx. Opinionated agent-first web stack with 2 templates (`app`, `website`), 8 composable examples, interactive builder (`https://vice.ryuz.eu/new`), `AGENTS.md`, JSON CLI, and `vice mcp`. MIT. Repo: https://github.com/ryuzcorp/vice
+
+## UI & Styling (ilhajs)
+
+- [Ilha](https://ilha.build): Tiny isomorphic islands UI library (~5× less client JS than whole-page hydration, atoms + direct DOM morphing, no VDOM, no compiler required). Ships `@ilha/void` and `@ilha/astro`. MIT. Repo: https://github.com/ilhajs/ilha
+- [coatx](https://coatx.ilha.build): All 51 shadcn/ui components ported to StyleX with scoped OKLCH design tokens, pre-compiled layered CSS, and zero-compiler recipes. MIT. Repo: https://github.com/ilhajs/coatx
+- [@ilha/ui-sdk](https://github.com/ilhajs/ilha/tree/main/packages/ui-sdk): Headless accessible UI primitives over `@ui-sdk/core` bound to Ilha atoms across 80+ tree-shakeable subpath exports. MIT.
