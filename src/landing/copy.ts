@@ -60,7 +60,8 @@ export const STACK_LAYERS: StackLayer[] = [
     name: "Runtime",
     org: "ryuzcorp",
     role: "Self-hosted Cloudflare Durable Objects & Workers on Linux.",
-    contract: "Serves dist/wrangler.json · single-writer SQLite cells backed by S3, R2, GCS, or Azure",
+    contract:
+      "Serves dist/wrangler.json · single-writer SQLite cells backed by S3, R2, GCS, or Azure",
     anchor: "#runtime-stack",
     products: [
       {
@@ -89,7 +90,12 @@ export const STACK_LAYERS: StackLayer[] = [
     anchor: "#ilhajs",
     products: [
       { name: "Ilha", icon: "/brands/ilha.svg", href: "https://ilha.build", external: true },
-      { name: "coatx", icon: "/brands/coatx.svg", href: "https://coatx.ilha.build", external: true },
+      {
+        name: "coatx",
+        icon: "/brands/coatx.svg",
+        href: "https://coatx.ilha.build",
+        external: true,
+      },
       {
         name: "@ilha/ui-sdk",
         icon: "/brands/ui-sdk.svg",

@@ -2,14 +2,11 @@ import * as stylex from "@stylexjs/stylex";
 import { tokens } from "./tokens.stylex";
 
 export const sx = (
-  ...styles: ReadonlyArray<
-    stylex.StyleXStyles | null | undefined | false
-  >
+  ...styles: ReadonlyArray<stylex.StyleXStyles | null | undefined | false>
 ): string => stylex.props(...styles).className ?? "";
 
-export const join = (
-  ...classes: ReadonlyArray<string | null | undefined | false>
-): string => classes.filter(Boolean).join(" ");
+export const join = (...classes: ReadonlyArray<string | null | undefined | false>): string =>
+  classes.filter(Boolean).join(" ");
 
 const MOBILE = "@media (max-width: 760px)";
 const TABLET = "@media (max-width: 980px)";

@@ -28,10 +28,8 @@ export const tokens = stylex.defineVars({
   shadowSm: "0 1px 2px rgba(14, 19, 38, 0.04)",
   shadowMd: "0 10px 28px rgba(18, 28, 72, 0.06)",
 
-  fontSans:
-    '"Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif',
-  fontMono:
-    '"Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontSans: '"Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif',
+  fontMono: '"Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 
   radiusSm: "8px",
   radiusMd: "12px",

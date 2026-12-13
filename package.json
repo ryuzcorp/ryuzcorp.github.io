@@ -7,7 +7,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "vp check && astro build",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.8",
@@ -21,6 +25,7 @@
     "@babel/plugin-syntax-typescript": "^7.28.0",
     "@stylexjs/babel-plugin": "^0.19.2",
     "@types/node": "^22",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "vite-plus": "^1.10.0"
   }
 }

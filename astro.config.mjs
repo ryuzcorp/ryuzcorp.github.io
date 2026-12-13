@@ -86,9 +86,7 @@ function ryuzStylex() {
                       rulesByFile.set(file, rules);
                     }
                   }
-                  const allRules = files.flatMap(
-                    (file) => rulesByFile.get(file) ?? [],
-                  );
+                  const allRules = files.flatMap((file) => rulesByFile.get(file) ?? []);
                   return allRules.length > 0
                     ? stylexBabelPlugin.processStylexRules(allRules, {
                         useLayers: true,
@@ -104,10 +102,7 @@ function ryuzStylex() {
                   ) {
                     return undefined;
                   }
-                  const { code: nextCode, rules } = await transformStylexFile(
-                    code,
-                    cleanId,
-                  );
+                  const { code: nextCode, rules } = await transformStylexFile(code, cleanId);
                   rulesByFile.set(cleanId, rules);
                   return { code: nextCode, map: null };
                 },

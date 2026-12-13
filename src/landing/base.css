@@ -18,25 +18,13 @@ html {
 
 body {
   margin: 0;
-  font-family:
-    "Geist Variable",
-    "Geist",
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 code,
 pre,
 kbd {
-  font-family:
-    "Geist Mono Variable",
-    "Geist Mono",
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
+  font-family: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 img,
