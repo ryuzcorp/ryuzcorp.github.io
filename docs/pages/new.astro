@@ -3,8 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import data from "blume:data";
 import PageLayout from "blume/components/layout/PageLayout.astro";
-import "../src/new.css";
-import "coatx/styles.css";
+import { builderClasses as page } from "../src/builderStyles";
 import { Builder } from "../src/islands/Builder";
 
 // Blume runs from the vice package root, where the builder metadata lives in
@@ -53,13 +52,14 @@ const { config } = data;
   navigation={data.navigation}
   route="/new"
 >
-  <div class="vice-new-page">
-    <h1>Start a new project</h1>
-    <p>
-      Pick a template, toggle examples, copy the command. Examples from the
-      other template disable themselves; requirements (photos needs passkeys)
-      resolve automatically. The game template ships no examples.
-    </p>
+  <div class={page.page}>
+    <header class={page.header}>
+      <p class={page.eyebrow}>Project builder</p>
+      <h1 class={page.title}>Start a new project</h1>
+      <p class={page.lead}>
+        Choose a template and features, then run the generated command in your terminal.
+      </p>
+    </header>
     <Builder client:load examples={examples} />
   </div>
 </PageLayout>

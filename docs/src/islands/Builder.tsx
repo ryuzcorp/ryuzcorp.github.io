@@ -1,10 +1,13 @@
 import { atom, watch } from "ilha";
 import { badge } from "coatx/badge";
 import { button } from "coatx/button";
-import { card, cardContent, cardDescription, cardHeader, cardTitle } from "coatx/card";
+import { checkbox, checkboxGroup, checkboxIndicator } from "coatx/checkbox";
+import { field, fieldDescription } from "coatx/field";
 import { input } from "coatx/input";
 import { label } from "coatx/label";
-import { theme } from "coatx/themes.stylex";
+import { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from "coatx/native-select";
+import { radio, radioIndicator } from "coatx/radio";
+import { builderClasses as c, cx, darkThemeClasses, lightThemeClasses } from "../builderStyles";
 
 export interface ExampleMeta {
   name: string;
@@ -19,6 +22,7 @@ interface BuilderProps {
 }
 
 type Pm = "bun" | "npm" | "pnpm";
+type TemplateId = "app" | "website" | "game";
 
 const CREATE: Record<Pm, string> = {
   bun: "bun create",
@@ -26,34 +30,45 @@ const CREATE: Record<Pm, string> = {
   pnpm: "pnpm create",
 };
 
+const TEMPLATES: ReadonlyArray<{ id: TemplateId; hint: string }> = [
+  { id: "app", hint: "interactive · Void + Ilha + D1" },
+  { id: "website", hint: "content · Astro + Ilha" },
+  { id: "game", hint: "canvas · Vite + Ritmo 60 Hz" },
+];
+
 export function Builder({ examples }: BuilderProps) {
   const dir = atom("my-app");
-  const template = atom<"app" | "website" | "game">("app");
+  const template = atom<TemplateId>("app");
   const picked = atom<string[]>([]);
   const pm = atom<Pm>("bun");
   const install = atom(true);
   const git = atom(true);
   const yes = atom(false);
   const copied = atom("");
-  // Follow Blume's dark mode: scope the island in coatx's theme so recipe
-  // tokens (card surfaces, input backgrounds) track light/dark.
   const mode = atom<"light" | "dark">("light");
+
+  const byName = (name: string) => examples.find((e) => e.name === name);
+
+  const setTemplate = (t: TemplateId) => {
+    template.set(t);
+    picked.set(picked().filter((n) => byName(n)?.template === t));
+  };
+
   watch.once(() => {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined" || typeof window === "undefined") return;
     const root = document.documentElement;
     const sync = () => mode.set(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
     sync();
     const obs = new MutationObserver(sync);
     obs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    const requested = new URLSearchParams(window.location.search).get("template");
+    if (requested === "app" || requested === "website" || requested === "game") {
+      setTemplate(requested);
+    }
+
     return () => obs.disconnect();
   });
-
-  const byName = (name: string) => examples.find((e) => e.name === name);
-
-  const setTemplate = (t: "app" | "website" | "game") => {
-    template.set(t);
-    picked.set(picked().filter((n) => byName(n)?.template === t));
-  };
 
   const toggle = (name: string) => {
     const meta = byName(name);
@@ -61,7 +76,6 @@ export function Builder({ examples }: BuilderProps) {
     const cur = new Set(picked());
     if (cur.has(name)) {
       cur.delete(name);
-      // Drop dependents whose requirements are no longer satisfied.
       let changed = true;
       while (changed) {
         changed = false;
@@ -96,8 +110,8 @@ export function Builder({ examples }: BuilderProps) {
     return parts.join(" ");
   };
 
-  const payload = () =>
-    JSON.stringify({
+  const jsonCommand = () => {
+    const payload = JSON.stringify({
       dir: dir().trim() || "my-app",
       template: template(),
       examples: picked(),
@@ -107,178 +121,287 @@ export function Builder({ examples }: BuilderProps) {
       yes: yes(),
     });
 
-  const jsonCommand = () => `vice create-json --json '${payload()}'`;
+    return `vice create-json --json ${quote(payload)}`;
+  };
 
-  const copy = async (which: string, text: string) => {
+  const copy = async (which: string, text: string, targetId: string) => {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(text);
+      if (window.isSecureContext && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
     } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
+      ok = false;
     }
-    copied.set(which);
+    if (!ok) {
+      const target = document.getElementById(targetId);
+      if (target) {
+        window.getSelection()?.selectAllChildren(target);
+        ok = document.execCommand("copy");
+      }
+    }
+    copied.set(ok ? which : `${which}-selected`);
     setTimeout(() => copied.set(""), 1600);
   };
 
+  const examplesNote = () => {
+    const t = template();
+    if (t === "game") {
+      return "The game includes a playable demo and needs no additional examples.";
+    }
+    if (t === "website") {
+      return "Choose the pages and forms to include in your site.";
+    }
+    return "Choose the features to include. Photos automatically adds passkeys.";
+  };
+
   return (
-    <div class={theme(mode(), { class: "vice-new" })}>
-      <section class={card()}>
-        <div class={cardHeader()}>
-          <h2 class={cardTitle()}>Project</h2>
-          <p class={cardDescription()}>Name it, pick a template and a package manager.</p>
+    <div class={cx(mode() === "dark" ? darkThemeClasses : lightThemeClasses, c.root)}>
+      <div class={c.layout}>
+        <div class={c.controls}>
+          <section class={c.section} aria-labelledby="vice-project-heading">
+            <h2 id="vice-project-heading" class={c.sectionHeading}>
+              Project
+            </h2>
+            <p class={c.sectionNote}>Name the folder, pick a template and a package manager.</p>
+            <div class={c.sectionBody}>
+              <div class={c.fields}>
+                <div class={field()}>
+                  <label class={label()} for="vice-dir">
+                    Directory
+                  </label>
+                  <input
+                    id="vice-dir"
+                    class={input()}
+                    value={dir()}
+                    placeholder="my-app"
+                    autocomplete="off"
+                    spellcheck={false}
+                    oninput={(e) => dir.set((e.target as HTMLInputElement).value)}
+                  />
+                  <p class={fieldDescription()}>Folder created in the current directory.</p>
+                </div>
+
+                <div class={field()}>
+                  <span class={label()} id="vice-template-label">
+                    Template
+                  </span>
+                  <div
+                    class={c.templateGrid}
+                    role="radiogroup"
+                    aria-labelledby="vice-template-label"
+                  >
+                    {TEMPLATES.map((t) => {
+                      const active = () => template() === t.id;
+                      return (
+                        <label class={cx(c.templateCard, active() && c.templateCardActive)}>
+                          <span class={c.templateRow}>
+                            <span class={c.radioControl}>
+                              <input
+                                type="radio"
+                                name="vice-template"
+                                class={radio({ checked: active() })}
+                                checked={active()}
+                                onchange={() => setTemplate(t.id)}
+                              />
+                              <span
+                                class={radioIndicator({ checked: active(), class: c.radioDot })}
+                                aria-hidden="true"
+                              />
+                            </span>
+                            <span class={c.templateText}>
+                              <span class={c.templateTitle}>{t.id}</span>
+                              <span class={c.templateHint}>{t.hint}</span>
+                            </span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div class={field()}>
+                  <label class={label()} for="vice-pm">
+                    Package manager
+                  </label>
+                  <div class={nativeSelectWrapper({ class: c.selectWrap })}>
+                    <select
+                      id="vice-pm"
+                      class={nativeSelect()}
+                      value={pm()}
+                      onchange={(e) => pm.set((e.target as HTMLSelectElement).value as Pm)}
+                    >
+                      <option value="bun">bun</option>
+                      <option value="npm">npm</option>
+                      <option value="pnpm">pnpm</option>
+                    </select>
+                    <span class={nativeSelectIcon()} aria-hidden="true">
+                      ⌄
+                    </span>
+                  </div>
+                </div>
+
+                <div class={checkboxGroup({ orientation: "horizontal", class: c.checks })}>
+                  <label class={c.checkRow}>
+                    <span class={c.checkControl}>
+                      <input
+                        type="checkbox"
+                        class={checkbox()}
+                        checked={install()}
+                        onchange={() => install.set(!install())}
+                      />
+                      <span
+                        class={checkboxIndicator({ checked: install(), class: c.checkMark })}
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                    </span>
+                    <span>Install dependencies</span>
+                  </label>
+                  <label class={c.checkRow}>
+                    <span class={c.checkControl}>
+                      <input
+                        type="checkbox"
+                        class={checkbox()}
+                        checked={git()}
+                        onchange={() => git.set(!git())}
+                      />
+                      <span
+                        class={checkboxIndicator({ checked: git(), class: c.checkMark })}
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                    </span>
+                    <span>Initialize git</span>
+                  </label>
+                  <label class={c.checkRow}>
+                    <span class={c.checkControl}>
+                      <input
+                        type="checkbox"
+                        class={checkbox()}
+                        checked={yes()}
+                        onchange={() => yes.set(!yes())}
+                      />
+                      <span
+                        class={checkboxIndicator({ checked: yes(), class: c.checkMark })}
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                    </span>
+                    <span>Non-interactive (--yes)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class={cx(c.section, c.sectionDivided)} aria-labelledby="vice-examples-heading">
+            <h2 id="vice-examples-heading" class={c.sectionHeading}>
+              Examples
+            </h2>
+            <p class={c.sectionNote}>{examplesNote()}</p>
+            <div class={c.sectionBody}>
+              <ul class={c.exampleList}>
+                {examples
+                  .filter((e) => e.template === template())
+                  .map((e) => {
+                    const selected = picked().includes(e.name);
+                    return (
+                      <li class={c.exampleRow}>
+                        <label class={c.exampleLabel}>
+                          <span class={cx(c.checkControl, c.checkControlOffset)}>
+                            <input
+                              type="checkbox"
+                              class={checkbox()}
+                              checked={selected}
+                              onchange={() => toggle(e.name)}
+                            />
+                            <span
+                              class={checkboxIndicator({ checked: selected, class: c.checkMark })}
+                              aria-hidden="true"
+                            >
+                              ✓
+                            </span>
+                          </span>
+                          <span class={c.exampleText}>
+                            <span class={c.exampleTitle}>
+                              <span>{e.title}</span>
+                              {(e.requires ?? []).length > 0 ? (
+                                <span class={badge({ variant: "secondary" })}>
+                                  needs {(e.requires ?? []).join(", ")}
+                                </span>
+                              ) : null}
+                            </span>
+                            <span class={c.exampleSummary}>{e.summary}</span>
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
+          </section>
         </div>
-        <div class={cardContent()}>
-          <div class="vice-field">
-            <label class={label()} for="vice-dir">
-              Directory
-            </label>
-            <input
-              id="vice-dir"
-              class={input()}
-              value={dir()}
-              oninput={(e) => dir.set((e.target as HTMLInputElement).value)}
-            />
-          </div>
-          <div class="vice-field">
-            <span class={label()} id="vice-template-label">
-              Template
-            </span>
-            <div class="vice-radio-row" role="radiogroup" aria-labelledby="vice-template-label">
-              <label class="vice-radio">
-                <input
-                  type="radio"
-                  name="vice-template"
-                  checked={template() === "app"}
-                  onchange={() => setTemplate("app")}
-                />
-                app <span class="vice-hint">interactive · Void + Ilha + D1</span>
-              </label>
-              <label class="vice-radio">
-                <input
-                  type="radio"
-                  name="vice-template"
-                  checked={template() === "website"}
-                  onchange={() => setTemplate("website")}
-                />
-                website <span class="vice-hint">content · Astro + Ilha</span>
-              </label>
-              <label class="vice-radio">
-                <input
-                  type="radio"
-                  name="vice-template"
-                  checked={template() === "game"}
-                  onchange={() => setTemplate("game")}
-                />
-                game <span class="vice-hint">canvas · Vite + Ritmo 60 Hz</span>
-              </label>
+
+        <aside class={c.commandPanel} aria-labelledby="vice-command-heading">
+          <div class={c.commandIntro}>
+            <h2 id="vice-command-heading" class={c.commandHeading}>
+              Your command
+            </h2>
+            <div class={c.commandMeta}>
+              <span class={badge({ variant: "secondary" })}>{template()}</span>
+              <span class={badge({ variant: "outline" })}>{pm()}</span>
+              {picked().length > 0 ? (
+                <span class={badge({ variant: "outline" })}>
+                  {picked().length} {picked().length === 1 ? "example" : "examples"}
+                </span>
+              ) : null}
             </div>
           </div>
-          <div class="vice-field">
-            <label class={label()} for="vice-pm">
-              Package manager
-            </label>
-            <select
-              id="vice-pm"
-              class={input()}
-              value={pm()}
-              onchange={(e) => pm.set((e.target as HTMLSelectElement).value as Pm)}
-            >
-              <option value="bun">bun</option>
-              <option value="npm">npm</option>
-              <option value="pnpm">pnpm</option>
-            </select>
-          </div>
-          <div class="vice-checks">
-            <label class="vice-check">
-              <input type="checkbox" checked={install()} onchange={() => install.set(!install())} />
-              Install dependencies
-            </label>
-            <label class="vice-check">
-              <input type="checkbox" checked={git()} onchange={() => git.set(!git())} />
-              Initialize git
-            </label>
-            <label class="vice-check">
-              <input type="checkbox" checked={yes()} onchange={() => yes.set(!yes())} />
-              Non-interactive (--yes)
-            </label>
-          </div>
-        </div>
-      </section>
 
-      <section class={card()}>
-        <div class={cardHeader()}>
-          <h2 class={cardTitle()}>Examples</h2>
-          <p class={cardDescription()}>
-            Features compose on top. Requirements resolve automatically — photos brings passkeys;
-            switching template drops the other side's picks. The game template ships no examples.
-          </p>
-        </div>
-        <div class={cardContent()}>
-          <ul class="vice-examples">
-            {examples.map((e) => {
-              const usable = () => e.template === template();
-              const on = () => picked().includes(e.name);
-              return (
-                <li class={usable() ? "vice-example" : "vice-example vice-disabled"}>
-                  <label class="vice-example-label">
-                    <input
-                      type="checkbox"
-                      checked={on()}
-                      disabled={!usable()}
-                      onchange={() => toggle(e.name)}
-                    />
-                    <span>
-                      <span class="vice-example-title">
-                        {e.title} <span class={badge()}>{e.template}</span>
-                        {(e.requires ?? []).length > 0 ? (
-                          <span class={badge()}>needs {(e.requires ?? []).join(", ")}</span>
-                        ) : null}
-                      </span>
-                      <span class="vice-example-summary">{e.summary}</span>
-                      {!usable() ? (
-                        <span class="vice-example-note">
-                          {e.template}-template only — switch template to enable.
-                        </span>
-                      ) : null}
-                    </span>
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      <section class={card()}>
-        <div class={cardHeader()}>
-          <h2 class={cardTitle()}>Command</h2>
-          <p class={cardDescription()}>
-            Live — updates as you toggle. Copy it, or use the JSON payload.
-          </p>
-        </div>
-        <div class={cardContent()}>
-          <pre class="vice-cmd">{command()}</pre>
-          <div class="vice-cta-row">
-            <button type="button" class={button()} onclick={() => copy("cmd", command())}>
-              {copied() === "cmd" ? "Copied" : "Copy command"}
-            </button>
-          </div>
-          <pre class="vice-cmd">{jsonCommand()}</pre>
-          <div class="vice-cta-row">
+          <div class={c.commandGroup}>
+            <pre id="vice-command" class={c.commandCode}>
+              {command()}
+            </pre>
             <button
               type="button"
-              class={button({ variant: "outline" })}
-              onclick={() => copy("json", jsonCommand())}
+              class={button({ size: "lg", class: c.blockButton })}
+              onclick={() => copy("cmd", command(), "vice-command")}
             >
-              {copied() === "json" ? "Copied" : "Copy JSON command"}
+              {copied() === "cmd"
+                ? "Copied"
+                : copied() === "cmd-selected"
+                  ? "Selected — copy manually"
+                  : "Copy command"}
             </button>
           </div>
-        </div>
-      </section>
+
+          <div class={cx(c.commandGroup, c.jsonBlock)}>
+            <div class={c.jsonHeader}>
+              <span class={c.commandLabel}>JSON payload</span>
+              <span class={c.jsonHint}>For agents and scripts</span>
+            </div>
+            <pre id="vice-json" class={c.commandCodeSecondary}>
+              {jsonCommand()}
+            </pre>
+            <button
+              type="button"
+              class={button({ variant: "outline", size: "lg", class: c.blockButton })}
+              onclick={() => copy("json", jsonCommand(), "vice-json")}
+            >
+              {copied() === "json"
+                ? "Copied"
+                : copied() === "json-selected"
+                  ? "Selected — copy manually"
+                  : "Copy JSON command"}
+            </button>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

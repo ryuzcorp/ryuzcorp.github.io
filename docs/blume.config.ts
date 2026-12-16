@@ -1,4 +1,5 @@
 import ilha from "@ilha/astro";
+import { vite as stylex } from "@stylexjs/unplugin";
 import { defineConfig } from "blume";
 
 export default defineConfig({
@@ -14,7 +15,19 @@ export default defineConfig({
     owner: "ryuzcorp",
     repo: "ryuzcorp.github.io",
   },
-  integrations: [ilha()],
+  integrations: [
+    ilha(),
+    {
+      name: "vice-stylex",
+      hooks: {
+        "astro:config:setup"({ command, updateConfig, injectScript }) {
+          const dev = command === "dev";
+          updateConfig({ vite: { plugins: [stylex({ dev, useCSSLayers: true })] } });
+          if (dev) injectScript("page", 'import "virtual:stylex:runtime";');
+        },
+      },
+    },
+  ],
   logo: "/logo.svg",
   markdown: {
     code: {
@@ -26,19 +39,23 @@ export default defineConfig({
     repo: "https://github.com/ryuzcorp/vice",
     sidebar: [
       {
+        icon: "rocket",
         items: ["/", "/quickstart"],
         label: "Get Started",
       },
       {
+        icon: "layers",
         items: ["/stack/void", "/stack/ilha", "/stack/cello", "/stack/effect", "/stack/styling"],
         label: "Stack",
       },
       {
+        icon: "layout-template",
         items: ["/templates/app", "/templates/website", "/templates/game"],
         label: "Templates",
         root: "/templates/app",
       },
       {
+        icon: "blocks",
         items: [
           "/examples",
           "/examples/blog",
@@ -54,14 +71,15 @@ export default defineConfig({
         root: "/examples",
       },
       {
+        icon: "file-text",
         items: ["/cli", "/agents", "/deploy", "/structure", "/changelog"],
         label: "Reference",
       },
     ],
     tabs: [
-      { href: "/", label: "Docs", path: "/" },
-      { href: "/examples", label: "Examples", path: "/examples" },
-      { href: "/new", label: "New", path: "/new" },
+      { href: "/", icon: "book-open", label: "Docs", path: "/" },
+      { href: "/examples", icon: "layout-grid", label: "Examples", path: "/examples" },
+      { href: "/new", icon: "hammer", label: "Builder", path: "/new" },
     ],
   },
   // Skip Blume's React compiler pass so Vite honors tsconfig `jsxImportSource: "ilha"`.
@@ -70,6 +88,16 @@ export default defineConfig({
     og: { enabled: false },
     robots: true,
     sitemap: true,
+  },
+  theme: {
+    accent: { dark: "#ffab87", light: "#a53a21" },
+    background: { dark: "#100e23", light: "#fff6e8" },
+    fonts: {
+      body: "figtree",
+      display: "space-grotesk",
+      mono: "jetbrains-mono",
+    },
+    radius: "md",
   },
   title: "VICE",
 });

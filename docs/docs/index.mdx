@@ -1,55 +1,69 @@
 ---
 title: Introduction
-description: VICE — one opinionated stack, owned end-to-end. Void, Ilha, Cello and Effect, styled with StyleX + coatx, driven by agents.
+description: Create an app, a website or a game with VICE. Choose a starter, run it locally and learn how the stack fits together.
 ---
 
-**VICE is one stack, owned end-to-end** — the framework, the UI layer, the runtime, the server logic and the styles, all built by us, all versioned together. No choosing, no adapters, no drift.
+![VICE — a pixel-art sunset over the bay](/vice-bay.png)
 
-<div class="vice-letters">
-  <div class="vice-letter">
-    <strong>V · Void</strong>
-    <span>
-      Vite-based full-stack framework for Workers. One `void.config.ts` declares the Worker.
-    </span>
-  </div>
-  <div class="vice-letter">
-    <strong>I · Ilha</strong>
-    <span>Our island UI framework. Fine-grained reactivity, JSON-props islands, server-first.</span>
-  </div>
-  <div class="vice-letter">
-    <strong>C · Cello</strong>
-    <span>Our self-hosted Workers-compatible runtime. It serves the built app.</span>
-  </div>
-  <div class="vice-letter">
-    <strong>E · Effect</strong>
-    <span>Effect v4 for server logic — loaders, actions and routes that compose.</span>
-  </div>
-</div>
+**VICE turns a project idea into a working codebase.** Start with a template, add features such as passkeys or a blog, and run it locally. You get the source files in your own repository.
 
-Styling is **StyleX + [coatx](https://coatx.ilha.build)**: shadcn-style recipes returning plain class strings on [`@ilha/ui-sdk`](https://ui-sdk.dev/docs) headless parts, with app-specific styles compiled alongside. No Tailwind, no daisyUI, no runtime CSS-in-JS.
+## Start a project
 
-![The app template home page](/shots/app-home-light.webp)
+Choose a template below, or [open the project builder](/new) to customize the command. These examples use [Bun](https://bun.sh).
 
-## Agent-first
+<Tabs inline param="template">
+  <Tab title="App">
+    Build a full-stack app with a database, server routes and interactive UI. This example includes sign-in and a photo feed.
 
-VICE is built to be driven by tools:
+    ```bash
+    bun create vice my-app --template app --examples passkeys,photos
+    cd my-app && bun run dev
+    ```
 
-- Every project ships an `AGENTS.md` — the file map, the framework rules, the check loop.
-- Every CLI command takes `--json`; `vice schema` prints the input shapes; `vice mcp` serves the same operations over stdio.
-- This site ships `llms.txt` — the whole IA in one fetchable file.
+    [Explore the app template](/templates/app) · [Customize this app](/new?template=app)
 
-## Quick start
+  </Tab>
+  <Tab title="Website">
+    Publish a content site with Astro. Add a blog and a newsletter form, then hydrate only the parts that need interaction.
 
-```bash
-bun create vice my-app --template app --examples passkeys,photos
-cd my-app && bun run dev
-```
+    ```bash
+    bun create vice my-site --template website --examples blog,newsletter
+    cd my-site && bun run dev
+    ```
 
-Prefer clicking? The [/new builder](/new) assembles the same command as you toggle options.
+    [Explore the website template](/templates/website) · [Customize this site](/new?template=website)
 
-## Next steps
+  </Tab>
+  <Tab title="Game">
+    Start with a playable Canvas game. Ritmo runs the simulation at 60 ticks per second, independently of the browser’s frame rate.
 
-- [App template](/templates/app), [website template](/templates/website) and [game template](/templates/game) — what you actually got.
-- [Examples](/examples) — the eight composable features, each with a screenshot.
-- [Styling](/stack/styling) — the layer model that makes it all compose.
-- [CLI reference](/cli) — every flag, JSON mode, and `vice.json`.
+    ```bash
+    bun create vice my-game --template game
+    cd my-game && bun run dev
+    ```
+
+    [Explore the game template](/templates/game) · [Customize this game](/new?template=game)
+
+  </Tab>
+</Tabs>
+
+Open the local URL printed in your terminal. The [quick start](/quickstart) walks through your first change and production build.
+
+## How the app stack fits together
+
+VICE takes its name from four tools. Here’s what each one does when you build a photo feed:
+
+- **[Void](/stack/void)** connects the upload route to the Worker and its storage bindings.
+- **[Ilha](/stack/ilha)** renders the feed as HTML and makes the upload controls interactive.
+- **[Cello](/stack/cello)** runs the Worker on your Linux server if you choose to self-host.
+- **[Effect](/stack/effect)** lets you compose validation, storage and error handling in the upload action.
+
+For the interface, [StyleX and coatx](/stack/styling) handle layout and component styles. The website and game templates use only the parts of this stack they need.
+
+## Keep building
+
+[Browse the examples](/examples) to see what each feature adds, from a contact form to Stripe checkout. You can add one later with the [VICE CLI](/cli).
+
+Working with a coding agent? Each project includes `AGENTS.md` with the file map and checks. The [agent guide](/agents) covers JSON output and the MCP server.
+
+When you’re ready to go live, [choose a deployment target](/deploy).

@@ -11,7 +11,7 @@ You need [Bun](https://bun.sh) 1.2 or later. Everything else arrives with the te
 bun create vice my-app
 ```
 
-Answer the prompts (directory, template, examples, package manager, install, git) and you get a complete project: template, examples applied, dependencies installed, git initialized, and a `vice.json` recording what was chosen. Or skip the questions — see [/new](/new), which assembles the same command as you toggle options.
+Choose a template, examples and a package manager. VICE writes your choices to `vice.json`, installs the dependencies and initializes Git unless you opt out. Prefer to see the command first? [Open the builder](/new).
 
 Pick a template up front, and add features at the same time:
 
@@ -34,28 +34,16 @@ bun create vice my-app --template website --examples newsletter,blog --yes
 
 ## Run
 
-The `app` template is Vite + Void:
+All three templates use the same commands. Replace `my-app` with the directory you chose.
 
 ```bash
 cd my-app
 bun run dev
 ```
 
-The `website` template is Astro (workerd-backed dev):
+Open the URL printed in your terminal. Change some visible text in the [project source](/structure) and save. The page updates without restarting the server.
 
-```bash
-cd my-site
-bun run dev
-```
-
-The `game` template is a static Vite page with a Canvas 2D renderer:
-
-```bash
-cd my-game
-bun run dev
-```
-
-All three print a local URL. Edits hot-reload; D1 migrations in `db/migrations/` apply on dev-server startup.
+For projects with D1, the dev server applies migrations from `db/migrations/` on startup.
 
 ## Add a feature
 
@@ -72,7 +60,7 @@ bun run check
 bun run build
 ```
 
-`check` runs typecheck, lint, format check and tests — the same gate CI runs. `build` emits the deploy root (`dist/wrangler.json`). From there: [deploy to Outer, Cello/Noite, or Cloudflare Workers](/deploy).
+`check` runs the project checks. `build` writes the production files to `dist/`. For app and website projects, [deploy the Worker](/deploy) using `dist/wrangler.json`. For a [game](/templates/game), publish `dist/` to a static host.
 
 ## Next steps
 
