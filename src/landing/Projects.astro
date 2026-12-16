@@ -1,0 +1,107 @@
+---
+import { button } from "coatx/button";
+import { ILHAJS_PRODUCTS, PLATFORM_PRODUCTS, RUNTIME_STACK_PRODUCTS } from "./copy";
+import { projectStyles as p } from "./projects.stylex";
+import { sx } from "./styles";
+
+const vice = RUNTIME_STACK_PRODUCTS.find((product) => product.id === "vice")!;
+const groups = [
+  {
+    anchor: "platforms",
+    title: "Hosting platforms",
+    intro: "Let an AI agent deploy to Outer, or run the platform yourself with Noite. Both run apps on Cello.",
+    items: PLATFORM_PRODUCTS,
+  },
+  {
+    anchor: "runtime-stack",
+    title: "Runtime",
+    intro: "Run the same engine that powers Outer and Noite without installing a hosting platform.",
+    items: RUNTIME_STACK_PRODUCTS.filter((product) => product !== vice),
+  },
+  {
+    anchor: "ilhajs",
+    title: "UI & styling",
+    intro: "The ilhajs libraries work together: Ilha renders the page, @ilha/ui-sdk handles interaction, and coatx supplies the styles.",
+    items: ILHAJS_PRODUCTS,
+  },
+];
+---
+
+<div id="projects" class={sx(p.stack)}>
+  {groups.map(({ anchor, title, intro, items }) => (
+    <section class={sx(p.group)} id={anchor} aria-labelledby={`${anchor}-title`}>
+      <header class={sx(p.intro)}>
+        <h2 class={sx(p.title)} id={`${anchor}-title`}>{title}</h2>
+        <p class={sx(p.summary)}>{intro}</p>
+      </header>
+      <div class={sx(p.items)}>
+        {items.map((product) => (
+          <article id={product.id} class={sx(p.product)}>
+            <h3 class={sx(p.name)}>
+              <img src={product.icon} width="32" height="32" alt="" loading="lazy" />
+              {product.name}
+            </h3>
+            <p class={sx(p.description)}>{product.description}</p>
+            <div class={sx(p.links)}>
+              {[product.primaryLink, product.secondaryLink, product.sourceLink].map((link) => link && (
+                <a class:list={[button({variant: "link", size: "sm"}), sx(p.link)]} href={link.href}>
+                  {link.label} <span aria-hidden="true">{link.external ? "↗" : "→"}</span>
+                </a>
+              ))}
+              {product.command && (
+                <details class={sx(p.details)}>
+                  <summary class={sx(p.summaryButton)}>{product.id === "outer" ? "MCP endpoint" : "Quick start"}</summary>
+                  <div class={sx(p.command)}>
+                    <code class={sx(p.code)}>{product.command}</code>
+                    <button class={button({variant: "outline", size: "sm"})} data-copy-command aria-label={`Copy ${product.name} command`}>Copy</button>
+                  </div>
+                </details>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+
+<section id="vice" class={sx(p.group)} aria-labelledby="vice-title">
+  <header>
+    <h2 id="vice-title" class={sx(p.title)}>{vice.name}</h2>
+    <p class={sx(p.summary)}>Start with a working project. Choose an app, a website or a game, then make it yours.</p>
+  </header>
+  <div>
+    <h3 class={sx(p.name)}>
+      <img src={vice.icon} width="32" height="32" alt="" loading="lazy" />
+      Start with VICE
+    </h3>
+    <p class={sx(p.description)}>Run this command to create an app, or use the builder to choose a template and add features like passkeys or photo uploads.</p>
+    <div class={sx(p.command)}>
+      <code class={sx(p.code)}>{vice.command}</code>
+      <button class={button({variant: "outline", size: "sm"})} data-copy-command aria-label="Copy VICE command">Copy</button>
+    </div>
+    <div class={sx(p.links, p.description)}>
+      <a class={button()} href={vice.secondaryLink!.href}>Open builder →</a>
+      <a class={button({variant: "outline"})} href={vice.primaryLink.href}>Read docs</a>
+      <a class={button({variant: "link"})} href={vice.sourceLink.href}>GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-command]")) {
+    let timer: number;
+    button.addEventListener("click", async () => {
+      const code = button.previousElementSibling!;
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        button.textContent = "Copied";
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        button.textContent = document.execCommand("copy") ? "Copied" : "Selected";
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { button.textContent = "Copy"; }, 1600);
+    });
+  }
+</script>

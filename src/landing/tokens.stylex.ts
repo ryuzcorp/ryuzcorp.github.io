@@ -1,22 +1,23 @@
 import * as stylex from "@stylexjs/stylex";
 
 export const tokens = stylex.defineVars({
-  bg: "#fafbff",
-  bgSubtle: "#f1f4fc",
+  bg: "#fff6e8",
+  bgSubtle: "#f7e9dd",
+  logoFilter: "brightness(.18)",
   surface: "#ffffff",
   surfaceHover: "#f6f8ff",
   codeBg: "#101423",
   codeInk: "#e8edff",
   codeMuted: "#8d99be",
 
-  ink: "#0e1326",
-  inkSecondary: "#3d4663",
+  ink: "#221630",
+  inkSecondary: "#66546a",
   inkMuted: "#616c8c",
 
   border: "#e2e7f4",
-  borderStrong: "#cad3eb",
+  borderStrong: "#d6bfba",
 
-  accent: "#2832c2",
+  accent: "#a53a21",
   accentHover: "#1e269c",
   accentSoft: "#e6edff",
   accentSoftBorder: "#c5d4ff",

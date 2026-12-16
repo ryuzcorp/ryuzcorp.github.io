@@ -119,4 +119,18 @@ export default defineConfig({
   site: "https://ryuzcorp.com",
   output: "static",
   integrations: [ryuzStylex()],
+  vite: {
+    plugins: [
+      {
+        name: "docs-directory-index",
+        configureServer(server) {
+          // Astro dev serves public files by exact filename, unlike Pages.
+          server.middlewares.use((req, _res, next) => {
+            req.url = req.url.replace(/^\/vice((?:\/[^./?]+)*)\/?(?=\?|$)/, "/vice$1/index.html");
+            next();
+          });
+        },
+      },
+    ],
+  },
 });

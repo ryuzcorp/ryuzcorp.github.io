@@ -3,6 +3,7 @@
 > We build the whole open-source web stack — and the platforms that run it.
 
 Website: https://ryuzcorp.com
+Project directory: https://ryuzcorp.com/#projects
 GitHub (infrastructure & platforms): https://github.com/ryuzcorp
 GitHub (UI & styling): https://github.com/ilhajs
 Discord: https://discord.gg/WnVTMCTz74
@@ -10,16 +11,16 @@ X: https://x.com/ryuzcorp
 
 ## Platforms (ryuzcorp)
 
-- [Outer](https://outer.now): Managed AI-agent app hosting over MCP (`https://outer.now/mcp`). Agents build VICE apps with Ilha + Void and deploy live URLs with D1, KV, Durable Objects, R2, sign-in, and email. Apache-2.0. Repo: https://github.com/ryuzcorp/outer
-- [Noite](https://noite.now): Self-hostable single-image PaaS for Cello apps. `git push` deploys, automatic Caddy TLS, D1/R2/DO data browser, live logs & metrics, scale-to-zero, passkey accounts, one S3 bucket for everything. Apache-2.0. Repo: https://github.com/ryuzcorp/noite
+- [Outer](https://outer.now): Managed app hosting for AI agents over MCP (`https://outer.now/mcp`). Claude users can connect from the Claude directory; any MCP client connects at `outer.now/mcp`. Agents write VICE apps with Ilha + Void and ship live URLs with D1, KV, Durable Objects, R2, queues, cron, realtime, sign-in, and email. Apache-2.0. Repo: https://github.com/ryuzcorp/outer
+- [Noite](https://noite.now): Self-hostable, single-image PaaS for Cello apps. `git push` deploys with automatic TLS, scale-to-zero, one-click rollbacks, live logs, metrics, slow-request spans, and a D1/R2/DO data browser. Passkey accounts, per-app roles, unprivileged tenant sandboxes, and one S3-compatible bucket for everything. Apache-2.0. Repo: https://github.com/ryuzcorp/noite
 
 ## Runtime & Full-Stack (ryuzcorp)
 
-- [Cello](https://cello.ryuzcorp.com): Self-hosted Cloudflare Durable Objects and Workers on Linux. Single-writer SQLite cells backed by S3, R2, GCS, or Azure Blob — ~7 ms p99 warm reads, ~25 ms p99 RPO=0 fleet writes, ~11 s tail failover, 311/311 workerd-diff tests. Apache-2.0. Repo: https://github.com/ryuzcorp/cello
-- [VICE Stack](https://ryuzcorp.com/vice): Void · Ilha · Cello · Effect + StyleX + coatx. Opinionated agent-first web stack with 2 templates (`app`, `website`), 8 composable examples, interactive builder (`https://ryuzcorp.com/vice/new`), `AGENTS.md`, JSON CLI, and `vice mcp`. MIT. Repo: https://github.com/ryuzcorp/vice
+- [Cello](https://cello.ryuzcorp.com): Self-hosted Cloudflare Workers and Durable Objects on Linux. Single-writer SQLite cells backed by S3, R2, Tigris, GCS, or Azure Blob — ~7 ms p99 warm reads, ~25 ms p99 RPO=0 fleet writes, ~11 s tail failover, and 311/311 workerd-diff tests. Runs Workers, Durable Objects, Facets, D1, KV, R2, Queues, Workflows, Cron Triggers, Containers, Cache API, Dynamic Workers, and static assets. Continuation of denoland/celld with 136 patches. Apache-2.0. Repo: https://github.com/ryuzcorp/cello
+- [VICE Stack](https://ryuzcorp.com/vice/): Void · Ilha · Cello · Effect + StyleX + coatx. Opinionated, agent-first web stack with three templates (`app`, `website`, `game`), eight composable examples for app and website, interactive builder (`https://ryuzcorp.com/vice/new/`), `AGENTS.md`, JSON/JSON Schema CLI (`create-vice`, `vice`), and `vice mcp`. MIT. Repo: https://github.com/ryuzcorp/vice. Docs: https://ryuzcorp.com/vice/ · LLM docs: https://ryuzcorp.com/vice/llms.txt
 
 ## UI & Styling (ilhajs)
 
-- [Ilha](https://ilha.build): Tiny isomorphic islands UI library (~5× less client JS than whole-page hydration, atoms + direct DOM morphing, no VDOM, no compiler required). Ships `@ilha/void` and `@ilha/astro`. MIT. Repo: https://github.com/ilhajs/ilha
-- [coatx](https://coatx.ilha.build): All 51 shadcn/ui components ported to StyleX with scoped OKLCH design tokens, pre-compiled layered CSS, and zero-compiler recipes. MIT. Repo: https://github.com/ilhajs/coatx
-- [@ilha/ui-sdk](https://github.com/ilhajs/ilha/tree/main/packages/ui-sdk): Headless accessible UI primitives over `@ui-sdk/core` bound to Ilha atoms across 80+ tree-shakeable subpath exports. MIT.
+- [Ilha](https://ilha.build): Tiny isomorphic islands UI library on Effect 4. Server-render with `renderToString`, hydrate only interactive islands, and update via atoms and direct DOM morphing — no VDOM, no compiler required. Ships `@ilha/void`, `@ilha/astro`, `@ilha/model`, devtools, and a test harness. MIT. Repo: https://github.com/ilhajs/ilha
+- [coatx](https://coatx.ilha.build): Framework-neutral shadcn/ui styling ported to StyleX. All 51 shadcn/ui component modules in 38.6 kB of pre-compiled layered CSS, zero-compiler class-string recipes, scoped OKLCH light/dark tokens, headless-ready state styling, and optional StyleX-compiled mode with no global reset. MIT. Repo: https://github.com/ilhajs/coatx
+- [@ilha/ui-sdk](https://github.com/ilhajs/ilha/tree/main/packages/ui-sdk): Ilha bindings for `@ui-sdk/core` 0.1.0-beta.24 headless behaviors across 80+ tree-shakeable subpath exports — keyboard navigation, focus management, and ARIA attributes driven by Ilha atoms, with zero shipped CSS. MIT. Repo: https://github.com/ilhajs/ilha

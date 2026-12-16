@@ -1,5 +1,8 @@
 node_modules/
 dist/
+/public/vice/
 .astro/
+.blume/
+.blume-verify/
 .DS_Store
 .vite-hooks/_

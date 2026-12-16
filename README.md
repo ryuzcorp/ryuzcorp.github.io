@@ -24,8 +24,15 @@
 
 ## Local Development
 
+The VICE docs under `docs/` are a standalone Blume site with their own lockfile, served at `/vice/` by the single Astro dev server.
+
 ```sh
 bun install
-bun run dev
-bun run build
+(cd docs && bun install)
+bun run dev         # Astro dev server on :4321, serving prebuilt docs at /vice/
+bun run dev --host  # expose the dev server on the local network
+bun run build       # assembles the docs into dist/vice
+bun run check       # checks both projects and builds
 ```
+
+Restart the dev server to refresh the prebuilt docs at `/vice/`.

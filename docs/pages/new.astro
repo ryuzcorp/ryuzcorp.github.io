@@ -1,0 +1,65 @@
+---
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import data from "blume:data";
+import PageLayout from "blume/components/layout/PageLayout.astro";
+import "../src/new.css";
+import "coatx/styles.css";
+import { Builder } from "../src/islands/Builder";
+
+// Blume runs from the vice package root, where the builder metadata lives in
+// examples/*/example.json alongside the docs source.
+const EXAMPLES_DIR = path.join(process.cwd(), "examples");
+const NAMES = [
+  "blog",
+  "landing",
+  "newsletter",
+  "contact-form",
+  "list-form",
+  "passkeys",
+  "photos",
+  "stripe-checkout",
+];
+
+const raw = await Promise.all(
+  NAMES.map(async (n) =>
+    JSON.parse(await readFile(path.join(EXAMPLES_DIR, n, "example.json"), "utf8")),
+  ),
+);
+
+// Only the fields the island needs cross the server/client boundary.
+const examples = raw.map((e) => ({
+  name: e.name as string,
+  title: e.title as string,
+  summary: e.summary as string,
+  template: e.template as "app" | "website",
+  requires: (e.requires ?? []) as string[],
+}));
+
+const { config } = data;
+---
+
+<PageLayout
+  site={{
+    title: `New project · ${config.title}`,
+    description:
+      "Build a VICE create command: pick a template, toggle examples, copy the command.",
+  }}
+  logo={config.logo}
+  favicon={config.favicon}
+  appleIcon={config.appleIcon}
+  banner={config.banner}
+  analytics={config.analytics}
+  navigation={data.navigation}
+  route="/new"
+>
+  <div class="vice-new-page">
+    <h1>Start a new project</h1>
+    <p>
+      Pick a template, toggle examples, copy the command. Examples from the
+      other template disable themselves; requirements (photos needs passkeys)
+      resolve automatically. The game template ships no examples.
+    </p>
+    <Builder client:load examples={examples} />
+  </div>
+</PageLayout>

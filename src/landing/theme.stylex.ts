@@ -9,10 +9,10 @@ const MONO =
   '"Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 
 const lightCoatx = stylex.createTheme(colors, {
-  accent: "#e6edff",
-  accentForeground: "#1e269c",
-  background: "#fafbff",
-  border: "#e2e7f4",
+  accent: "#f7e9dd",
+  accentForeground: "#221630",
+  background: "#fff6e8",
+  border: "#d6bfba",
   card: "#ffffff",
   cardForeground: "#0e1326",
   chart1: "#2832c2",
@@ -22,7 +22,7 @@ const lightCoatx = stylex.createTheme(colors, {
   chart5: "#e2e7f4",
   destructive: "#c62828",
   destructiveForeground: "#ffffff",
-  foreground: "#0e1326",
+  foreground: "#221630",
   info: "#2832c2",
   infoForeground: "#ffffff",
   input: "#e2e7f4",
@@ -31,7 +31,7 @@ const lightCoatx = stylex.createTheme(colors, {
   mutedForeground: "#4c5570",
   popover: "#ffffff",
   popoverForeground: "#0e1326",
-  primary: "#2832c2",
+  primary: "#a53a21",
   primaryForeground: "#ffffff",
   ring: "#2832c2",
   secondary: "#eef2ff",
@@ -43,10 +43,10 @@ const lightCoatx = stylex.createTheme(colors, {
 });
 
 const darkCoatx = stylex.createTheme(colors, {
-  accent: "#1b2340",
-  accentForeground: "#dbe6ff",
-  background: "#090b12",
-  border: "#1e253d",
+  accent: "#302440",
+  accentForeground: "#fff1dc",
+  background: "#100e23",
+  border: "#38304b",
   card: "#121728",
   cardForeground: "#f2f5ff",
   chart1: "#7b8cff",
@@ -56,7 +56,7 @@ const darkCoatx = stylex.createTheme(colors, {
   chart5: "#1e253d",
   destructive: "#f87171",
   destructiveForeground: "#090b12",
-  foreground: "#f2f5ff",
+  foreground: "#fff1dc",
   info: "#7b8cff",
   infoForeground: "#090b12",
   input: "#1e253d",
@@ -65,7 +65,7 @@ const darkCoatx = stylex.createTheme(colors, {
   mutedForeground: "#9da7c4",
   popover: "#121728",
   popoverForeground: "#f2f5ff",
-  primary: "#6a7cff",
+  primary: "#ffab87",
   primaryForeground: "#090b12",
   ring: "#7b8cff",
   secondary: "#1a213a",
@@ -77,22 +77,23 @@ const darkCoatx = stylex.createTheme(colors, {
 });
 
 const darkRyuz = stylex.createTheme(tokens, {
-  bg: "#090b12",
-  bgSubtle: "#0f1320",
+  bg: "#100e23",
+  bgSubtle: "#1c1834",
+  logoFilter: "none",
   surface: "#121728",
   surfaceHover: "#171d33",
   codeBg: "#0b0e18",
   codeInk: "#e8edff",
   codeMuted: "#7f8cb3",
 
-  ink: "#f2f5ff",
-  inkSecondary: "#bec8e2",
+  ink: "#fff1dc",
+  inkSecondary: "#c2b6ce",
   inkMuted: "#8f9bbd",
 
   border: "#1e253d",
-  borderStrong: "#2d375a",
+  borderStrong: "#38304b",
 
-  accent: "#7b8cff",
+  accent: "#ffab87",
   accentHover: "#98a6ff",
   accentSoft: "rgba(104, 123, 255, 0.16)",
   accentSoftBorder: "rgba(123, 140, 255, 0.34)",
