@@ -3,8 +3,10 @@ import { button } from "coatx/button";
 import { ILHAJS_PRODUCTS, PLATFORM_PRODUCTS, RUNTIME_STACK_PRODUCTS } from "./copy";
 import { projectStyles as p } from "./projects.stylex";
 import { sx } from "./styles";
+import { CopyCommand } from "../islands/CopyCommand";
 
 const vice = RUNTIME_STACK_PRODUCTS.find((product) => product.id === "vice")!;
+const copyButtonClass = button({ variant: "outline", size: "sm" });
 const groups = [
   {
     anchor: "platforms",
@@ -52,8 +54,14 @@ const groups = [
                 <details class={sx(p.details)}>
                   <summary class={sx(p.summaryButton)}>{product.id === "outer" ? "MCP endpoint" : "Quick start"}</summary>
                   <div class={sx(p.command)}>
-                    <code class={sx(p.code)}>{product.command}</code>
-                    <button class={button({variant: "outline", size: "sm"})} data-copy-command aria-label={`Copy ${product.name} command`}>Copy</button>
+                    <code id={`command-${product.id}`} class={sx(p.code)}>{product.command}</code>
+                    <CopyCommand
+                      client:load
+                      class={copyButtonClass}
+                      command={product.command}
+                      codeId={`command-${product.id}`}
+                      label={`Copy ${product.name} command`}
+                    />
                   </div>
                 </details>
               )}
@@ -77,8 +85,14 @@ const groups = [
     </h3>
     <p class={sx(p.description)}>Run this command to create an app, or use the builder to choose a template and add features like passkeys or photo uploads.</p>
     <div class={sx(p.command)}>
-      <code class={sx(p.code)}>{vice.command}</code>
-      <button class={button({variant: "outline", size: "sm"})} data-copy-command aria-label="Copy VICE command">Copy</button>
+      <code id="command-vice" class={sx(p.code)}>{vice.command}</code>
+      <CopyCommand
+        client:load
+        class={copyButtonClass}
+        command={vice.command}
+        codeId="command-vice"
+        label="Copy VICE command"
+      />
     </div>
     <div class={sx(p.links, p.description)}>
       <a class={button()} href={vice.secondaryLink!.href}>Open builder →</a>
@@ -88,20 +102,3 @@ const groups = [
   </div>
 </section>
 
-<script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-command]")) {
-    let timer: number;
-    button.addEventListener("click", async () => {
-      const code = button.previousElementSibling!;
-      try {
-        await navigator.clipboard.writeText(code.textContent ?? "");
-        button.textContent = "Copied";
-      } catch {
-        window.getSelection()?.selectAllChildren(code);
-        button.textContent = document.execCommand("copy") ? "Copied" : "Selected";
-      }
-      clearTimeout(timer);
-      timer = window.setTimeout(() => { button.textContent = "Copy"; }, 1600);
-    });
-  }
-</script>

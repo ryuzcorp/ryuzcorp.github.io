@@ -5,6 +5,7 @@ import geistMonoLatin from "@fontsource-variable/geist-mono/files/geist-mono-lat
 import "../landing/base.css";
 import "virtual:ryuz-stylex.css";
 import Projects from "../landing/Projects.astro";
+import { ThemeToggle } from "../islands/ThemeToggle";
 import {
   ILHAJS_PRODUCTS,
   PLATFORM_PRODUCTS,
@@ -189,7 +190,6 @@ const structuredData = {
         } else {
           root.removeAttribute("data-theme");
         }
-        window.__ryuzThemes = { light: lightThemeClasses, dark: darkThemeClasses };
       })();
     </script>
   </head>
@@ -203,11 +203,12 @@ const structuredData = {
       <nav class={sx(s.nav, s.headerNav)} aria-label="Main">
         <a class={navLinkClass} href="/vice/">VICE</a>
         <a class={navLinkClass} href="https://github.com/ryuzcorp">GitHub ↗</a>
-        <button id="theme" type="button" class={themeToggleClass} aria-label="Toggle dark mode">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>
-          </svg>
-        </button>
+        <ThemeToggle
+          client:load
+          class={themeToggleClass}
+          lightClass={lightThemeClasses}
+          darkClass={darkThemeClasses}
+        />
       </nav>
     </header>
     <main>
@@ -217,7 +218,11 @@ const structuredData = {
           Explore the stack <span aria-hidden="true" class={sx(s.heroArrow)}>↓</span>
         </a>
       </section>
-      <canvas id="skyline" class={sx(s.sky)} width="720" height="364" aria-hidden="true"></canvas>
+      <div id="skyline" class={sx(s.sky)} aria-hidden="true">
+        <canvas class={sx(s.skyCanvas)} width="720" height="364"></canvas>
+        <canvas class={sx(s.skyCanvas)} width="720" height="364"></canvas>
+        <canvas class={sx(s.skyCanvas)} width="720" height="364"></canvas>
+      </div>
       <script>
         import "../landing/skyline";
       </script>
@@ -233,18 +238,5 @@ const structuredData = {
         <a class={footerLinkClass} href="/llms.txt">llms.txt</a>
       </nav>
     </footer>
-    <script is:inline>
-      const root = document.documentElement;
-      const toggle = document.getElementById("theme");
-      toggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-      toggle.onclick = () => {
-        const dark = root.dataset.theme !== "dark";
-        const mode = dark ? "dark" : "light";
-        root.dataset.theme = mode;
-        root.className = window.__ryuzThemes[mode];
-        toggle.setAttribute("aria-pressed", String(dark));
-        localStorage.setItem("theme", mode);
-      };
-    </script>
   </body>
 </html>

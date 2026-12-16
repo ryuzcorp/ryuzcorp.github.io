@@ -4,6 +4,7 @@ import { transformAsync } from "@babel/core";
 import syntaxTypescript from "@babel/plugin-syntax-typescript";
 import stylexBabelPlugin from "@stylexjs/babel-plugin";
 import { defineConfig } from "astro/config";
+import ilha from "@ilha/astro";
 
 const HERE = import.meta.dirname;
 const LANDING_DIR = path.join(HERE, "src", "landing");
@@ -118,7 +119,7 @@ function ryuzStylex() {
 export default defineConfig({
   site: "https://ryuzcorp.com",
   output: "static",
-  integrations: [ryuzStylex()],
+  integrations: [ilha(), ryuzStylex()],
   vite: {
     plugins: [
       {
