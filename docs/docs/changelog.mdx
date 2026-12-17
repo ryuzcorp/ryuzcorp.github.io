@@ -3,6 +3,10 @@ title: Changelog
 description: What changed in VICE, newest first.
 ---
 
+## 0.1.6 (2026-12-17)
+
+- **CLI** — `create-vice` detects the invoking package manager (npm, pnpm, or Bun) from `npm_config_user_agent` / `npm_execpath`, so `npm create vice my-app -- --template app` installs with npm and `bun create vice my-app --template app` installs with Bun. `--pm bun|npm|pnpm` overrides detection; unknown detections prompt when interactive and fall back to Bun non-interactively. `create-json` and `mcp` are unchanged.
+
 ## 0.1.5 (2026-12-15)
 
 - **App** — fresh installs use the Vite build bundled with Vite+ to avoid incompatible Rolldown versions during Cloudflare builds.

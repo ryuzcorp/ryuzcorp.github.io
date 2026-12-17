@@ -3,7 +3,7 @@ title: CLI reference
 description: create-vice and vice — every command, every flag, JSON mode, the legacy guard, vice.json, and MCP.
 ---
 
-Two CLIs: `create-vice` scaffolds (`bun create vice my-app`), and `vice` manages a project once it exists. Every command takes `--json` and exits non-zero with a JSON error on failure.
+Two CLIs: `create-vice` scaffolds (`npm create vice my-app -- --template app` or `bun create vice my-app --template app`), and `vice` manages a project once it exists. Every command takes `--json` and exits non-zero with a JSON error on failure.
 
 ```text
 vice — the VICE stack scaffolder and project assistant.
@@ -22,7 +22,8 @@ Commands:
   create (default)  Copy the template, set package/brand names from the
                     directory, apply examples, install, git init. Prompts
                     for missing flags on a TTY; --yes takes the defaults
-                    (app template, no examples, bun, install, git).
+                    (app template, no examples, detected package manager
+                    or bun, install, git).
                     The game template ships without examples.
   add               Apply examples to an existing project. The template
                     comes from vice.json (astro.config.mjs, pages/_nav.ts,
@@ -35,7 +36,8 @@ Commands:
   mcp               Stdio MCP server with tools list, create, add, schema.
 
 Examples:
-  create-vice my-shop --template app --examples passkeys,photos
+  bun create vice my-shop --template app --examples passkeys,photos
+  npm create vice my-shop -- --template app --examples passkeys,photos
   create-vice my-game --template game
   vice add newsletter --dir ./site
   vice create-json --json '{"dir":"./x","template":"website","examples":["blog"]}'
@@ -43,6 +45,16 @@ Examples:
 ```
 
 Notes on the flags: `[dir]` without `--yes` on a non-TTY errors (`no target directory: pass [dir] or re-run with --yes`); `vice add` without names errors; unknown flags, bad `--template`/`--pm`/`--name` values, and positional arguments to `list`/`schema`/`create-json`/`add-json` all error with usage. `vice add`'s `--template` overrides detection; `--dir` defaults to `.`.
+
+### Package manager detection
+
+`create-vice` detects whether it was invoked by npm, pnpm, or Bun from `npm_config_user_agent` or `npm_execpath`. An explicit `--pm bun|npm|pnpm` always wins. When the invoking package manager is unknown, interactive runs prompt for it and non-interactive runs fall back to Bun. With npm, flags after `npm create vice my-app` need a leading `--` (after `my-app`, before flags); Bun needs none:
+
+```sh
+npm create vice my-app -- --template app
+bun create vice my-app --template app
+npm create vice my-app -- --template website --pm pnpm
+```
 
 ## The legacy guard
 
