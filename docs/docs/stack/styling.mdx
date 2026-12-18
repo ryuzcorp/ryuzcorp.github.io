@@ -89,7 +89,7 @@ The runtime pulls the collected CSS into `<style id="__stylex_virtual__">` and r
 
 ## The ui-sdk base
 
-Never import `@ui-sdk/core/web.css` — it bundles the default look coatx replaces. What the parts need is only the functional core (hidden/popover rules), shipped as `@ui-sdk/core/layer.css` (pinned `0.1.0-beta.24`, the exact peer `@ilha/ui-sdk@0.1.0-beta.2` requires):
+Never import `@ui-sdk/core/web.css` — it bundles the default look coatx replaces. What the parts need is only the functional core (hidden/popover rules), shipped as `@ui-sdk/core/layer.css` (pinned `0.1.0-beta.25`, the exact peer `@ilha/ui-sdk@0.1.0-beta.3` requires):
 
 - App: `pages/ui-sdk-layer.css` declares `@layer ui-sdk, coatx;` first, then `@import "@ui-sdk/core/layer.css";` plainly (the file is already wrapped in `@layer ui-sdk`).
 - Website: the same two lines open `src/styles/global.css`, followed by `@import "coatx/styles.css" layer(coatx);`.

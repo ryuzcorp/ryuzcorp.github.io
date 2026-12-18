@@ -3,6 +3,12 @@ title: Changelog
 description: What changed in VICE, newest first.
 ---
 
+## 0.1.7 (2026-12-18)
+
+- **Templates** — new projects use TypeScript 7.1.2, Ilha 0.17.4, and Effect 4.2.1. All three templates pair `@ilha/ui-sdk@0.1.0-beta.3` with `@ui-sdk/core@0.1.0-beta.25`. Existing projects keep their dependencies when you run `vice add`.
+- **Apps and websites** — both use Void 1.18.1 and Vite+ 1.11. Apps use `@ilha/void@0.1.10`. Websites use Astro 7.5.2, `@astrojs/cloudflare@14.4.11`, and `@ilha/astro@0.4.6` to keep Void's bindings in the deployment.
+- **Games** — the simulation, browser runtime, and lint plugin now use Ritmo 0.30.0.
+
 ## 0.1.6 (2026-12-17)
 
 - **CLI** — `create-vice` detects the invoking package manager (npm, pnpm, or Bun) from `npm_config_user_agent` / `npm_execpath`, so `npm create vice my-app -- --template app` installs with npm and `bun create vice my-app --template app` installs with Bun. `--pm bun|npm|pnpm` overrides detection; unknown detections prompt when interactive and fall back to Bun non-interactively. `create-json` and `mcp` are unchanged.
