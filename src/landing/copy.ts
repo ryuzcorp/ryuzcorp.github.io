@@ -111,14 +111,10 @@ export const ILHAJS_PRODUCTS: ProductItem[] = [
     icon: "/brands/coatx.svg",
     license: "MIT",
     command: "bun add coatx",
-    primaryLink: {
-      label: "Visit coatx.ilha.build",
-      href: "https://coatx.ilha.build",
-      external: true,
-    },
+    primaryLink: { label: "coatx docs", href: "/coatx/" },
     sourceLink: {
       label: "GitHub",
-      href: "https://github.com/ilhajs/coatx",
+      href: "https://github.com/ryuzcorp/vice/tree/main/packages/coatx",
       external: true,
     },
   },

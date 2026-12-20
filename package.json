@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "bun run build:docs && astro dev",
     "build": "bun run build:docs && astro build",
-    "build:docs": "cd docs && bun run build && rm -rf ../public/vice && cp -R dist ../public/vice",
+    "build:docs": "bun run build:vice-docs && bun run build:coatx-docs",
+    "build:vice-docs": "cd docs && bun run build && rm -rf ../public/vice && cp -R dist ../public/vice",
+    "build:coatx-docs": "sh -c 'W=\"${COATX_WEBSITE_DIR:-../vice/packages/coatx/website}\"; (cd \"$W\" && bun run build) && rm -rf public/coatx && cp -R \"$W/dist\" public/coatx'",
     "preview": "astro preview",
     "check": "vp check && (cd docs && bun run check) && bun run build",
     "lint": "vp lint",
