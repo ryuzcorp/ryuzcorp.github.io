@@ -73,7 +73,7 @@ export const RUNTIME_STACK_PRODUCTS: ProductItem[] = [
     id: "vice",
     name: "VICE Stack",
     description:
-      "A starter kit for building full-stack web apps with AI coding agents. Pick an app, website, or game template and get typed commands an agent can run, with deployment to Outer, Noite, or Cloudflare. UI convention: Ilha + @ilha/ui-sdk, styled with coatx.",
+      "A starter kit for building full-stack web apps with AI coding agents. Pick an app, website, or game template and get typed commands an agent can run, with deployment to Outer, Noite, or Cloudflare.",
     icon: "/brands/vice.svg",
     license: "MIT",
     command: "bun create vice my-app --template app",
