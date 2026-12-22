@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ryuzcorp.com/vice/schemas/vice.json",
+  "title": "vice.json",
+  "description": "Records which template and examples a VICE project was created with. Written by create-vice; read by vice add. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URL of this schema."
+    },
+    "template": {
+      "type": "string",
+      "enum": ["app", "website", "game"],
+      "description": "Which VICE template scaffolded the project."
+    },
+    "examples": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Examples applied to the project, in resolution order."
+    },
+    "version": {
+      "type": "string",
+      "description": "create-vice version that wrote this file."
+    }
+  },
+  "required": ["template", "examples", "version"],
+  "additionalProperties": false
+}
