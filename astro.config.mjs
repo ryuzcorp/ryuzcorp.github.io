@@ -127,7 +127,10 @@ export default defineConfig({
         configureServer(server) {
           // Astro dev serves public files by exact filename, unlike Pages.
           server.middlewares.use((req, _res, next) => {
-            req.url = req.url.replace(/^\/(vice|coatx)((?:\/[^./?]+)*)\/?(?=\?|$)/, "/$1$2/index.html");
+            req.url = req.url.replace(
+              /^\/(vice|coatx)((?:\/[^./?]+)*)\/?(?=\?|$)/,
+              "/$1$2/index.html",
+            );
             next();
           });
         },
