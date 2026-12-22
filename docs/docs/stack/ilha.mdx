@@ -38,3 +38,5 @@ Island pages use `useIslandForm()` instead of `useForm()`. In Astro, `@ilha/astr
 ## Headless parts
 
 [`@ilha/ui-sdk`](https://ui-sdk.dev/docs) (`0.1.0-beta.3`, pinned to `@ui-sdk/core@0.1.0-beta.25`) ports the ui-sdk headless behaviors to Ilha. Parts render the same `data-*` state attributes as every other ui-sdk framework, so [coatx recipes](/stack/styling) style them with static class strings and zero wiring. See [Styling](/stack/styling).
+
+Convention: reach for `@ilha/ui-sdk` for interactive widgets — switches, checkboxes, dialogs, menus, selects, tabs — and keep hand-rolled Ilha components for the rest.

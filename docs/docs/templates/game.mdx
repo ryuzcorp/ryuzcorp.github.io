@@ -29,7 +29,7 @@ my-game/
 
 ## Conventions
 
-The HUD uses Ilha with `@ilha/ui-sdk` buttons, coatx recipes and StyleX layout.
+The HUD uses Ilha with `@ilha/ui-sdk` widgets, coatx recipes and StyleX layout.
 Only score changes reach the reactive display. Canvas draws every frame
 without remounting controls or interrupting a held direction.
 
@@ -44,7 +44,8 @@ without remounting controls or interrupting a held direction.
 
 ```bash
 bun run dev      # vite
-bun run check    # tsc --noEmit + oxlint (Ritmo rules) + vitest
+bun run verify   # types + lint + tests (always all three; no formatting)
+bun run check    # format + verify
 bun run test     # vitest (headless simulation tests)
 bun run build    # static build → dist/
 ```

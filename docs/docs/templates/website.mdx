@@ -1,9 +1,9 @@
 ---
 title: Website template
-description: The content template — Astro + @ilha/astro, prerendered pages, feed and sitemap, styled with StyleX + coatx.
+description: The content template — Astro + @ilha/astro, prerendered pages, feed and sitemap, ui-sdk widgets, styled with StyleX + coatx.
 ---
 
-The `website` template is for content sites: Astro + `@ilha/astro`, prerendered pages, a journal, feed and sitemap entries — styled with StyleX + coatx.
+The `website` template is for content sites: Astro + `@ilha/astro`, prerendered pages, a journal, feed and sitemap entries — `@ilha/ui-sdk` widgets, coatx recipes, StyleX layout.
 
 ```bash
 bun create vice my-site --template website
@@ -47,6 +47,7 @@ my-site/
 
 ```bash
 bun run dev      # astro dev (workerd-backed)
-bun run check    # typecheck + lint + fmt:check + test
+bun run verify   # types + lint + tests (always all three; no formatting)
+bun run check    # format + verify
 bun run build    # → dist/ + dist/wrangler.json (node prerender)
 ```

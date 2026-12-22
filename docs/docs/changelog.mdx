@@ -3,6 +3,15 @@ title: Changelog
 description: What changed in VICE, newest first.
 ---
 
+## 0.1.8 (2026-12-23)
+
+- **Checks** — every template gains `bun run verify`: types, lint and tests, always all three with one summary line and no formatting gate, so coding agents get the full signal in one command. `bun run check` is formatting plus `verify`.
+- **Stack wording** — the docs state the UI convention once per page: Ilha for components and state, `@ilha/ui-sdk` for interactive widgets, coatx recipes for surfaces and controls, StyleX for layout.
+- **Schema** — `vice.json` is pinned by a hosted JSON Schema at [ryuzcorp.com/vice/schemas/vice.json](https://ryuzcorp.com/vice/schemas/vice.json).
+- **Lint** — templates use `coatx@0.1.0-beta.5` and its `coatx/oxlint` rules. They report Tailwind-style classes, hardcoded colours, native controls without a recipe class, and other UI kits, each with the fix. The [rules are documented with coatx](https://ryuzcorp.com/coatx/lint).
+- **Examples** — `vice add` stops with a clear message when the project lacks `ilha`, `@ilha/ui-sdk` or `coatx`.
+- **Reference** — the repository carries one generated API page per coatx and UI SDK component, which agents on Outer read through `docs`.
+
 ## 0.1.7 (2026-12-18)
 
 - **Templates** — new projects use TypeScript 7.1.2, Ilha 0.17.4, and Effect 4.2.1. All three templates pair `@ilha/ui-sdk@0.1.0-beta.3` with `@ui-sdk/core@0.1.0-beta.25`. Existing projects keep their dependencies when you run `vice add`.

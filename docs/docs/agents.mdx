@@ -9,7 +9,15 @@ VICE is agent-first: the docs, the CLI and every generated project assume a tool
 
 Every template and every created project ships an `AGENTS.md` at the root: start-here instructions, file map, framework rules (Ilha primitives, Void loaders/actions, or the Ritmo headless simulation and its lint rules in the `game` template), and the check-then-ship loop. Outer layers its MCP-specific instructions on top at sync time; the VICE original stays host-neutral.
 
-When editing a project as an agent: read its `AGENTS.md` first, change the smallest files that satisfy the request, and run `bun run check` before calling it done.
+When editing a project as an agent: read its `AGENTS.md` first, change the smallest files that satisfy the request, and run `bun run check` before calling it done. The three commands differ: `bun run verify` runs types, lint and tests — always all three, in that order, ending with one summary line, and it never checks formatting; `bun run check` is formatting plus `verify`; `bun run build` is the production build.
+
+## Lint rules (`coatx/oxlint`)
+
+The `coatx` package ships an oxlint plugin (`coatx/oxlint`, plugin name `coatx`) with four rules: `no-utility-classes`, `no-hardcoded-color`, `no-unstyled-control` and `no-other-ui-kit`. They keep styling on coatx recipes and out of Tailwind, hardcoded colours and other UI kits. See the [coatx docs](https://ryuzcorp.com/coatx) for the rule details.
+
+## Component reference
+
+The VICE repo's `reference/` folder documents every coatx recipe and every `@ilha/ui-sdk` part: `reference/coatx/<name>.md` and `reference/ui-sdk/<name>.md`, plus an index each. Outer serves the same pages as docs topics `coatx`, `coatx/<name>`, `ui-sdk` and `ui-sdk/<name>`, so an agent on Outer reads the same reference without cloning the repo.
 
 ## JSON mode
 

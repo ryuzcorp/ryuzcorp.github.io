@@ -1,9 +1,9 @@
 ---
 title: App template
-description: The interactive template — Void + Ilha + Effect + D1 + PWA, styled with StyleX + coatx.
+description: The interactive template — Void + Ilha + Effect + D1 + PWA, ui-sdk widgets, styled with StyleX + coatx.
 ---
 
-The `app` template is for interactive apps: Void + Ilha + Effect, D1, islands, PWA — styled with StyleX + coatx, no Tailwind.
+The `app` template is for interactive apps: Void + Ilha + Effect, D1, islands, PWA — `@ilha/ui-sdk` widgets, coatx recipes, StyleX layout.
 
 ```bash
 bun create vice my-app --template app
@@ -55,7 +55,8 @@ my-app/
 
 ```bash
 bun run dev      # vite
-bun run check    # typecheck + lint + fmt:check + test
+bun run verify   # types + lint + tests (always all three; no formatting)
+bun run check    # format + verify
 bun run build    # → dist/ + dist/wrangler.json
 bun run preview  # vite preview
 ```
