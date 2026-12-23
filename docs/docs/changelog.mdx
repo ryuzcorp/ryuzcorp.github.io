@@ -3,6 +3,10 @@ title: Changelog
 description: What changed in VICE, newest first.
 ---
 
+## 0.1.9 (2026-12-23)
+
+- **Type checks** — `bun run verify` and `bun run check` now type-check every TypeScript file in a new project. Files that nothing imports, and tests outside the source folders, were skipped before. In an existing project, set `include` in `tsconfig.json` to `["**/*.ts", "**/*.tsx"]` and exclude the build folders.
+
 ## 0.1.8 (2026-12-23)
 
 - **Checks** — every template gains `bun run verify`: types, lint and tests, always all three with one summary line and no formatting gate, so coding agents get the full signal in one command. `bun run check` is formatting plus `verify`.
