@@ -2,6 +2,8 @@ node_modules/
 dist/
 /public/vice/
 /public/coatx/
+/public/blade/
+/public/bless/
 .astro/
 .blume/
 .blume-verify/

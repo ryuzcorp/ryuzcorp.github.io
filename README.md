@@ -24,14 +24,16 @@
 
 ## Local Development
 
-The VICE docs under `docs/` are a standalone Blume site with their own lockfile, served at `/vice/` by the single Astro dev server. The coatx docs live in the [vice repo](https://github.com/ryuzcorp/vice/tree/main/packages/coatx/website) and are served at `/coatx/` the same way.
+The VICE docs under `docs/` are a standalone Blume site with their own lockfile, served at `/vice/` by the single Astro dev server. The coatx docs live in the [vice repo](https://github.com/ryuzcorp/vice/tree/main/packages/coatx/website) and are served at `/coatx/` the same way. So are those of [BLADE](https://github.com/ryuzcorp/blade/tree/main/website) at `/blade/` and [Bless](https://github.com/ryuzcorp/bless/tree/main/website) at `/bless/`, from `../blade` and `../bless` or `BLADE_WEBSITE_DIR` and `BLESS_WEBSITE_DIR`.
+
+A push here deploys all of them. After a change in one of the other repositories, run `gh workflow run pages.yml`, or wait for the build of every night.
 
 ```sh
 bun install
 (cd docs && bun install)
-bun run dev         # Astro dev server on :4321, serving prebuilt docs at /vice/ and /coatx/
+bun run dev         # Astro dev server on :4321, serving prebuilt docs
 bun run dev --host  # expose the dev server on the local network
-bun run build       # assembles the docs into dist/vice and dist/coatx
+bun run build       # assembles the docs into dist/
 bun run check       # checks both projects and builds
 ```
 
@@ -43,4 +45,4 @@ rm -rf ../vice/packages/coatx/website/node_modules/coatx
 (cd ../vice/packages/coatx/website && bun install --frozen-lockfile)
 ```
 
-Restart the dev server to refresh the prebuilt docs at `/vice/` and `/coatx/`.
+Restart the dev server to refresh the prebuilt docs.
