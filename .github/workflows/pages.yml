@@ -4,9 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # The documentation of other repositories changes without a push to this one.
-  schedule:
-    - cron: "17 4 * * *"
 
 permissions:
   contents: read
@@ -41,25 +38,9 @@ jobs:
         working-directory: vice-src/packages/coatx
       - run: rm -rf website/node_modules/coatx && bun install --frozen-lockfile
         working-directory: vice-src/packages/coatx/website
-      - uses: actions/checkout@v4
-        with:
-          repository: ryuzcorp/blade
-          ref: main
-          path: blade-src
-          fetch-depth: 1
-      - uses: actions/checkout@v4
-        with:
-          repository: ryuzcorp/bless
-          ref: main
-          path: bless-src
-          fetch-depth: 1
       - run: bun run build
         env:
           COATX_WEBSITE_DIR: vice-src/packages/coatx/website
-          BLADE_WEBSITE_DIR: blade-src/website
-          BLESS_WEBSITE_DIR: bless-src/website
-          # For the changelog, which comes from the releases.
-          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

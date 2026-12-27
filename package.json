@@ -6,11 +6,9 @@
   "scripts": {
     "dev": "bun run build:docs && astro dev",
     "build": "bun run build:docs && astro build",
-    "build:docs": "bun run build:vice-docs && bun run build:coatx-docs && bun run build:blade-docs && bun run build:bless-docs",
+    "build:docs": "bun run build:vice-docs && bun run build:coatx-docs",
     "build:vice-docs": "cd docs && bun run build && rm -rf ../public/vice && cp -R dist ../public/vice",
     "build:coatx-docs": "sh -c 'W=\"${COATX_WEBSITE_DIR:-../vice/packages/coatx/website}\"; (cd \"$W\" && bun run build) && rm -rf public/coatx && cp -R \"$W/dist\" public/coatx'",
-    "build:blade-docs": "sh -c 'W=\"${BLADE_WEBSITE_DIR:-../blade/website}\"; (cd \"$W\" && bun install --frozen-lockfile && bun run check && bun run build) && rm -rf public/blade && cp -R \"$W/dist\" public/blade'",
-    "build:bless-docs": "sh -c 'W=\"${BLESS_WEBSITE_DIR:-../bless/website}\"; (cd \"$W\" && bun install --frozen-lockfile && bun run check && bun run build) && rm -rf public/bless && cp -R \"$W/dist\" public/bless'",
     "preview": "astro preview",
     "check": "vp check && (cd docs && bun run check) && bun run build",
     "lint": "vp lint",
